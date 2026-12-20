@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Factorisation Study Tool</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}input,select,textarea{display:block;width:100%;padding:10px;margin:6px 0 14px;box-sizing:border-box}button{padding:10px 18px;cursor:pointer}#result{font-weight:bold;margin-top:18px}</style>
+</head>
+<body>
+<h1>Prime Factorisation Study Tool</h1>
+<p>Enter a whole number greater than 1 to write it as a product of prime factors.</p>
+<label>Whole number <input id="n" type="number" step="1" min="2" value="60"></label>
+<button id="go">Factorise</button>
+<p id="result" aria-live="polite"></p>
+<script>
+document.getElementById('go').onclick=function(){
+var n=Math.floor(Number(document.getElementById('n').value)),r=document.getElementById('result');
+if(!(n>1)){r.textContent='Enter a whole number greater than 1.';return;}
+var x=n,f=[],d=2;
+while(d*d<=x){while(x%d===0){f.push(d);x=x/d;}d=d===2?3:d+2;}
+if(x>1){f.push(x);}
+r.textContent=n+' = '+f.join(' \u00d7 ')+(f.length===1?' (prime)':'');
+};
+</script>
+</body>
+</html>
